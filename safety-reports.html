@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety Reports &middot; U.S. Flight Reliability</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Flight Reliability</a>
+    <nav class="site-nav" aria-label="Chapters">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="weather.html">Weather</a></li>
+        <li><a href="propagation.html">Propagation</a></li>
+        <li><a href="faa-programs.html">FAA Programs</a></li>
+        <li><a href="safety-reports.html" aria-current="page">Safety Reports</a></li>
+        <li><a href="prediction.html">Prediction</a></li>
+        <li><a href="fares.html">Fares</a></li>
+        <li><a href="findings.html">Findings</a></li>
+        <li><a href="limitations-ethics.html">Limitations &amp; Ethics</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <!-- Page owner: Zejun (follows figure ownership, execution plan section 3.6). -->
+    <header class="page-header">
+      <p class="eyebrow">Safety Reports</p>
+      <h1>Safety Reports</h1>
+      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
+      <!-- OWNER TEXT: One-sentence lead that tells the reader what this chapter is about. -->
+    </header>
+
+    <section id="page-question">
+      <h2>The question</h2>
+      <!-- OWNER TEXT: Question: what do voluntary ASRS safety reports that mention delay or cancellation talk about, compared with other reports? -->
+    </section>
+
+    <section id="page-method">
+      <h2>Data and method</h2>
+      <!-- OWNER TEXT: Data and method: ASRS narratives, LDA topic model from Project 3, delay or cancellation flag, sample sizes. -->
+    </section>
+
+    <section id="page-results">
+      <h2>What we found</h2>
+      <!-- Figure 05 · owner: Zejun · script: src/figures/safety_report_topics.py -->
+      <figure class="figure figure--static" id="figure-05">
+        <div class="figure-frame figure-frame--static">
+          <img src="figures/safety_report_topics.png" alt="Grouped horizontal bar chart of mean topic weight for six ASRS topics, comparing 518 delay- or cancellation-flagged reports with 2,980 other reports." loading="lazy">
+        </div>
+        <figcaption><span class="figure-label">Figure 5.</span>
+          <!-- OWNER TEXT: Interpretation of the topic weight differences, especially in-flight system faults. -->
+        </figcaption>
+      </figure>
+      <!-- OWNER TEXT: Results narrative: what the figure(s) show, with key numbers taken from the result tables. -->
+    </section>
+
+    <section id="page-limitations">
+      <h2>Limitations of this analysis</h2>
+      <!-- OWNER TEXT: Limitations specific to this page (data coverage, noise, missing values, observational design). -->
+    </section>
+
+    <section id="page-ethics">
+      <h2>Ethical considerations</h2>
+      <!-- OWNER TEXT: Ethical considerations specific to this page (who is affected, reporting incentives, fair use of results). -->
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-prev" href="faa-programs.html"><span>Previous</span>FAA Programs</a>
+      <a class="pager-next" href="prediction.html"><span>Next</span>Prediction</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>COSC 5580 &middot; Data Analytics &middot; Fall 2026 &middot; Group 4</p>
+    <p><a href="about.html#data-sources">Data sources</a> &middot; <a href="about.html#references">References</a> &middot; <a href="about.html#ai-usage">AI usage</a></p>
+  </footer>
+</body>
+</html>

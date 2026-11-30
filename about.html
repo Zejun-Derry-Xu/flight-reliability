@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &middot; U.S. Flight Reliability</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Flight Reliability</a>
+    <nav class="site-nav" aria-label="Chapters">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="weather.html">Weather</a></li>
+        <li><a href="propagation.html">Propagation</a></li>
+        <li><a href="faa-programs.html">FAA Programs</a></li>
+        <li><a href="safety-reports.html">Safety Reports</a></li>
+        <li><a href="prediction.html">Prediction</a></li>
+        <li><a href="fares.html">Fares</a></li>
+        <li><a href="findings.html">Findings</a></li>
+        <li><a href="limitations-ethics.html">Limitations &amp; Ethics</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <!-- Page owner: see brief section 5.2. Lists between GENERATED markers are rebuilt by src/website/website_build_about.py. -->
+    <header class="page-header">
+      <p class="eyebrow">About</p>
+      <h1>About this project</h1>
+      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
+      <!-- OWNER TEXT: Lead for the about page. -->
+    </header>
+
+    <section id="team">
+      <h2>Team</h2>
+      <!-- OWNER TEXT: Team members and who presented or built each chapter. -->
+    </section>
+
+    <section id="data-sources">
+      <h2>Data sources</h2>
+      <!-- OWNER TEXT: Short description of the data sources and how they were combined. -->
+      <!-- BEGIN GENERATED: data-sources -->
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Input</th><th>Produced by</th><th>Repository path</th></tr></thead>
+          <tbody>
+            <tr><td><code>program_episodes</code></td><td>Project 3</td><td><code>Project 3/data/hypothesis_program/hypothesis_program_episode_outcomes.csv</code></td></tr>
+            <tr><td><code>program_regression</code></td><td>Project 3</td><td><code>Project 3/results/hypothesis_program/tables/hypothesis_program_duration_adjusted.csv</code></td></tr>
+            <tr><td><code>airport_month_features</code></td><td>Project 2</td><td><code>Project 2/data/derived/airport_month_features.csv</code></td></tr>
+            <tr><td><code>weather_airport_odds_ratios</code></td><td>Project 3</td><td><code>Project 3/results/hypothesis_weather/tables/hypothesis_weather_airport_odds_ratios.csv</code></td></tr>
+            <tr><td><code>weather_main_effect</code></td><td>Project 3</td><td><code>Project 3/results/hypothesis_weather/tables/hypothesis_weather_main_effect.csv</code></td></tr>
+            <tr><td><code>fairness_without_carrier</code></td><td>Project 3</td><td><code>Project 3/results/fairness/tables/fairness_without_carrier.csv</code></td></tr>
+            <tr><td><code>topics_delay_vs_other</code></td><td>Project 3</td><td><code>Project 3/results/topics/tables/topics_delay_vs_other.csv</code></td></tr>
+            <tr><td><code>fare_regression</code></td><td>Project 3</td><td><code>Project 3/results/extra/tables/extra_fare_regression.csv</code></td></tr>
+            <tr><td><code>project1_flights_pattern</code></td><td>Project 1 (repository data/)</td><td><code>data/processed/flights/2025_{month}/flights_2025_{month}_clean.csv</code></td></tr>
+            <tr><td><code>flights_core_pattern</code></td><td>Project 2</td><td><code>Project 2/data/intermediate/flights_core_2025_{month}.csv.gz</code></td></tr>
+            <tr><td><code>study_airports</code></td><td>Repository configuration</td><td><code>config/airport_station_map.csv</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- END GENERATED: data-sources -->
+    </section>
+
+    <section id="ai-usage">
+      <h2>AI usage</h2>
+      <!-- OWNER TEXT: How the group used AI tools and how outputs were checked. -->
+      <!-- BEGIN GENERATED: ai-usage -->
+      <!-- No llm_prompts records yet. -->
+      <!-- END GENERATED: ai-usage -->
+      <!-- OWNER TEXT: Closing remarks on AI usage, if any. -->
+    </section>
+
+    <section id="reproduce">
+      <h2>Reproduce this project</h2>
+      <!-- OWNER TEXT: Pointer to the repository README and the run_all.py commands. -->
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <!-- BEGIN GENERATED: references -->
+      <!-- No references/*.md entries yet. -->
+      <!-- END GENERATED: references -->
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-prev" href="limitations-ethics.html"><span>Previous</span>Limitations &amp; Ethics</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>COSC 5580 &middot; Data Analytics &middot; Fall 2026 &middot; Group 4</p>
+    <p><a href="about.html#data-sources">Data sources</a> &middot; <a href="about.html#references">References</a> &middot; <a href="about.html#ai-usage">AI usage</a></p>
+  </footer>
+</body>
+</html>
