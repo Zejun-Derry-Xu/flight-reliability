@@ -32,19 +32,35 @@
     <!-- Page owner: Yifan (follows figure ownership, execution plan section 3.6). -->
     <header class="page-header">
       <p class="eyebrow">Propagation</p>
-      <h1>Propagation</h1>
-      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
-      <!-- OWNER TEXT: One-sentence lead that tells the reader what this chapter is about. -->
+      <h1>A late plane makes the next flight late, unless the turnaround absorbs it</h1>
+      <p>Most aircraft fly several legs a day, so a delay on one leg can travel to the next. This chapter follows 3.1 million pairs of consecutive flights by the same aircraft to measure how much of an arrival delay is passed on, and how much schedule slack is needed to stop it.</p>
     </header>
 
     <section id="page-question">
       <h2>The question</h2>
-      <!-- OWNER TEXT: Question: how much does a previous-leg arrival delay raise the chance that the same aircraft departs late, and how does turnaround time change that? -->
+      <p>When an aircraft arrives late, the crew has less time to unload, clean, refuel and board before the next departure. If the scheduled gap between the two flights (the <em>turnaround</em>) is long enough, the delay disappears; if it is short, the delay is passed on.</p>
+      <p>We ask: <strong>how much does a late arrival raise the chance that the same aircraft's next departure leaves at least 15 minutes late, and how does that depend on the scheduled turnaround time?</strong></p>
     </section>
 
     <section id="page-method">
       <h2>Data and method</h2>
-      <!-- OWNER TEXT: Data and method (advanced analysis): tail-number leg pairs, filters, restricted cubic spline logit, turnaround groups, clustering, sample scope; explain why this method improves the story. -->
+      <h3>Linking flights into aircraft sequences</h3>
+      <p>BTS on-time records give every flight's aircraft registration (tail number). We used all 7,001,619 domestic flights of 2025 and linked each one to the same aircraft's previous flight.</p>
+      <ul>
+        <li><strong>Common clock.</strong> Flight times are recorded in local time, so flights crossing time zones or the daylight-saving changes cannot be ordered directly. We converted every departure to UTC. Project 2 had already done this for the 25 study airports; for 323 other origin airports we estimated the UTC offset from the flights they send to the study airports (10 small airports could not be resolved and their flights were left out). Each previous leg's arrival is then its scheduled departure plus its scheduled flight time, which avoids a date error we found in overnight arrivals.</li>
+        <li><strong>Only true consecutive pairs.</strong> We sorted each aircraft's flights in time and paired only neighbours. A pair was dropped if the earlier flight was cancelled or diverted, if it arrived at a different airport from where the next flight leaves, if either time could not be fixed (for example during the repeated hour when clocks fall back), or if the scheduled turnaround was not between 0 and 360 minutes.</li>
+        <li><strong>Study scope.</strong> The next flight must leave from one of the 25 study airports, as in the other chapters. This leaves <strong>3,087,028 pairs</strong> on 6,081 aircraft. 76.0% of all operated departures from the study airports have a valid previous leg; the rest are first flights of the day or were dropped by the rules above.</li>
+      </ul>
+      <h3>Model</h3>
+      <ul>
+        <li><strong>Outcome.</strong> Whether the next flight departed 15 or more minutes late, the standard BTS definition.</li>
+        <li><strong>A flexible delay curve.</strong> The effect of a late arrival is not a straight line: a few minutes of delay can be absorbed, then the risk climbs quickly, then it levels off near certainty. We therefore model the previous leg's arrival delay with a restricted cubic spline (Harrell, 2015), a smooth curve with four knots (at −29, −13, 0 and 74 minutes, the 5th, 35th, 65th and 95th percentiles), after capping delays at −30 and 300 minutes.</li>
+        <li><strong>Turnaround groups.</strong> We split scheduled turnaround into four groups, 0–45, 45–60, 60–90 and 90–360 minutes, so that each holds at least 10% of the pairs. The groups were fixed from the turnaround distribution before any model was fitted. The delay curve is estimated separately for each group.</li>
+        <li><strong>Controls and uncertainty.</strong> A logistic regression adds the departure airport, airline, month and departure-hour block. One aircraft contributes hundreds of pairs that are not independent, so standard errors are clustered by aircraft (Cameron &amp; Miller, 2015).</li>
+        <li><strong>Reading the model.</strong> For each delay value and turnaround group, we set every flight in a 20,000-pair random subsample to that delay and group and average the predicted probabilities, so the curves are on the scale readers care about (percent of flights delayed). Delay ranges with fewer than 200 pairs in a group are not drawn.</li>
+        <li><strong>Shared-day check.</strong> Both flights in a pair may be late for the same reason, for example a storm or congestion at the airport that day. A linear probability model with a separate intercept for every airport and date (9,124 airport-days) removes such shared conditions; if the propagation slope stays about the same, it reflects the aircraft link rather than a bad day at the airport.</li>
+      </ul>
+      <p>This design improves on comparing average delays: the pairs follow one physical aircraft, the spline lets the data choose the shape of the curve, and the airport-day check separates passed-on delay from common causes.</p>
     </section>
 
     <section id="page-results">
@@ -55,20 +71,55 @@
           <iframe src="figures/delay_propagation_curves.html" title="Line chart of predicted next-departure delay probability against previous-leg arrival delay, one line with confidence band per turnaround group." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 7.</span>
-          <!-- OWNER TEXT: Interpretation of the propagation curves and confidence bands by turnaround group. -->
+          Probability that the next departure leaves 15+ minutes late, by how late the same aircraft arrived on its previous leg. Each line is one scheduled-turnaround group, with its 95% confidence band; click a legend entry to hide a group. The shorter the turnaround, the earlier and steeper the curve rises. Lines stop where a group has too few pairs.
         </figcaption>
       </figure>
-      <!-- OWNER TEXT: Results narrative: what the figure(s) show, with key numbers taken from the result tables. -->
+      <h3>Short turnarounds pass delays on almost one for one</h3>
+      <p>The table reads values off the curves in Figure 7: the predicted share of next departures that leave at least 15 minutes late.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Predicted probability of a delayed next departure, by previous-leg arrival delay and scheduled turnaround</caption>
+          <thead>
+            <tr><th scope="col">Previous leg arrived</th><th scope="col">0–45 min</th><th scope="col">45–60 min</th><th scope="col">60–90 min</th><th scope="col">90–360 min</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">On time</th><td>39%</td><td>15%</td><td>11%</td><td>12%</td></tr>
+            <tr><th scope="row">15 min late</th><td>74%</td><td>44%</td><td>23%</td><td>16%</td></tr>
+            <tr><th scope="row">30 min late</th><td>91%</td><td>83%</td><td>50%</td><td>20%</td></tr>
+            <tr><th scope="row">60 min late</th><td>99%</td><td>100%</td><td>96%</td><td>29%</td></tr>
+            <tr><th scope="row">120 min late</th><td>100%</td><td>100%</td><td>100%</td><td>50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>With a turnaround under 45 minutes, a 15-minute late arrival makes a delayed departure likely (74%), and after 30 minutes it is almost certain (91%). Even on-time arrivals in this group depart late 39% of the time, because the schedule leaves no room for any other problem.</li>
+        <li>The 45–60 and 60–90 minute groups absorb small delays, but each extra minute of lateness quickly uses up the slack: at 30 minutes late the probability is 83% and 50%, and at 60 minutes both are near certain.</li>
+        <li>Turnarounds over 90 minutes absorb most delays. A one-hour late arrival raises the risk from 12% to 29%, and only a two-hour delay makes a late departure as likely as not.</li>
+      </ul>
+      <h3>The effect comes from the aircraft, not from a bad day</h3>
+      <p>In the linear check, each extra 10 minutes of arrival delay adds 7.0, 7.2 and 6.5 percentage points to the next departure's delay probability in the three shorter groups, and 2.9 points in the longest group. After removing everything shared by flights at the same airport on the same day, the slopes fall by only 6–9% (to 6.6, 6.7, 6.1 and 2.6 points). Weather and congestion explain a small part of the link; most of it is the late aircraft itself.</p>
+      <h3>Two details we report as found</h3>
+      <p>Two features of the curves were not expected. Flights that arrived 30 minutes early depart late slightly more often than flights that arrived 15 minutes early (23% against 15% in the shortest group). And for early arrivals, the longest-turnaround group is slightly above the two middle groups (about 9% against 7–8%). Both differences are small, sit at the edge of the data, and may reflect schedules that differ in ways the model does not capture, such as long turnarounds being planned at busy hubs. We leave them in the figure rather than smoothing them away.</p>
     </section>
 
     <section id="page-limitations">
       <h2>Limitations of this analysis</h2>
-      <!-- OWNER TEXT: Limitations specific to this page (data coverage, noise, missing values, observational design). -->
+      <ul>
+        <li><strong>Observational design.</strong> Airlines choose turnaround times, and they may plan longer ones on routes and at airports they expect to be difficult. The turnaround groups therefore differ in more than slack, and the curves describe what happens under each schedule, not the effect of changing a single schedule.</li>
+        <li><strong>Scheduled, not actual, turnaround.</strong> We know the planned gap between flights, not how long the aircraft actually spent at the gate or why the departure was late.</li>
+        <li><strong>Recovery actions are hidden.</strong> BTS records the aircraft that actually flew. When an airline swaps in a spare aircraft to stop a delay from spreading, we see only the swapped-in aircraft, not the delay that was avoided. The curves therefore describe propagation after airlines' recovery efforts, not what would happen without them.</li>
+        <li><strong>Crew and passenger connections are not covered.</strong> Delays also travel through crews and connecting passengers who change aircraft. The pairs here only follow the aircraft, so the total network effect is larger.</li>
+        <li><strong>Scope and capping.</strong> Only departures from the 25 study airports are used as the next leg, and 24% of their departures have no valid previous leg. Arrival delays beyond −30 and 300 minutes are capped (3.7% and 0.15% of pairs), so the extreme ends of the curve are less precise.</li>
+      </ul>
     </section>
 
     <section id="page-ethics">
       <h2>Ethical considerations</h2>
-      <!-- OWNER TEXT: Ethical considerations specific to this page (who is affected, reporting incentives, fair use of results). -->
+      <ul>
+        <li><strong>Efficiency and reliability are a trade-off.</strong> Short turnarounds let airlines fly more with the same aircraft and can lower fares. The cost of the resulting delays falls mainly on passengers, especially those with tight connections. We present the numbers to inform that trade-off, not to argue that every turnaround should be long.</li>
+        <li><strong>Blaming the right link.</strong> BTS delay causes, including "late aircraft", are reported by the airlines themselves. Our estimate gives an independent measure of how much delay is inherited from the previous leg, which helps avoid blaming ground staff at the departure airport for problems that started earlier in the day.</li>
+        <li><strong>Aircraft-level data.</strong> Tail numbers are public, and we use them only to link flights. We do not identify crews or passengers, and we report results for groups of flights rather than for individual aircraft or airlines.</li>
+      </ul>
     </section>
 
     <nav class="chapter-pager" aria-label="Previous and next chapter">

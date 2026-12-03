@@ -33,52 +33,57 @@
     <header class="page-header">
       <p class="eyebrow">FAA Programs</p>
       <h1>FAA Programs</h1>
-      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
-      <!-- OWNER TEXT: One-sentence lead that tells the reader what this chapter is about. -->
+      <p>When an airport’s capacity drops, flights may have to wait on the ground at their departure airports. We compare arrival delays and cancellations during two FAA measures that manage this traffic.</p>
     </header>
 
     <section id="page-question">
       <h2>The question</h2>
-      <!-- OWNER TEXT: Question: do Ground Delay Programs and Ground Stops differ in delay and cancellation outcomes once duration is comparable? -->
+      <p>A Ground Stop (GS) temporarily holds affected flights at their departure airports. A Ground Delay Program (GDP) assigns affected flights expected departure clearance times so that arrivals are spread out according to what the destination airport can handle (Federal Aviation Administration, n.d.). We ask how flight outcomes differed between GS and GDP episodes at the same airport, with the same type of trigger and similar durations.</p>
+      <p>In Project 3, the estimated difference in average arrival delay was 9.28 minutes higher for GDPs after accounting for airport and trigger category. When we also accounted for program duration, the estimate shifted to 11.87 minutes lower for GDPs. Because the estimate was sensitive to duration, we used matching to compare episodes that lasted about the same amount of time.</p>
     </section>
 
     <section id="page-method">
       <h2>Data and method</h2>
-      <!-- OWNER TEXT: Data and method (advanced analysis): caliper matching on duration within airport and trigger strata, calipers, balance threshold, cluster-robust and bootstrap inference. -->
+      <p>We linked 2025 FAA traffic management advisories with flight records from the Bureau of Transportation Statistics. We linked a flight to an episode if its destination was the affected airport and its scheduled arrival fell within the program’s active window. We kept episodes with a known trigger, at least 10 linked scheduled flights, and no overlap with the other program type at the same airport. The resulting sample included 702 GS episodes and 550 GDP episodes across 24 airports (Air Traffic Control System Command Center, n.d.; Bureau of Transportation Statistics, n.d.).</p>
+      <p>We paired GS and GDP episodes one to one within the same airport and trigger category, using each episode at most once. In the main analysis, episodes in a pair could differ in duration by up to 30 minutes. We also tried limits of 15 and 60 minutes to see how the results changed. We considered duration well balanced when the absolute standardized mean difference was below 0.10.</p>
+      <p>For each episode, we measured average arrival delay in minutes, the share of flights arriving at least 15 minutes late, and the cancellation rate. The arrival measures used noncancelled flights with the relevant data available. The cancellation rate used all scheduled flights linked to the episode. We computed GDP minus GS within each pair and averaged the differences, giving each pair equal weight. We calculated 95% confidence intervals that account for clustering by airport and checked them using 2,000 bootstrap resamples of airports.</p>
     </section>
 
     <section id="page-results">
       <h2>What we found</h2>
+      <h3>Matching balance</h3>
       <!-- Figure 08 · owner: Yiding · script: src/figures/program_duration_matching.py -->
       <figure class="figure figure--interactive" id="figure-08">
         <div class="figure-frame">
           <iframe src="figures/program_duration_matching.html" title="Two-panel histogram of GS and GDP program durations before matching (1,252 episodes) and after 30-minute caliper matching." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 8.</span>
-          <!-- OWNER TEXT: What matching changes in the duration distributions of GS and GDP episodes. -->
+          Program durations before and after matching. Each bar shows the share of episodes of that program type in a 30-minute duration bin. The original sample includes 702 GS episodes and 550 GDP episodes. The matched sample includes 128 of each. The standardized mean difference in duration fell from 1.203 to 0.021. Data come from FAA traffic management advisories and BTS flight records.
         </figcaption>
       </figure>
+      <p>We found 128 pairs across 21 airports, retaining 256 episodes, or 20.4% of the eligible sample. Matching tended to retain longer GS episodes and shorter GDP episodes relative to their original groups. The two programs had much more similar durations after matching, so the outcome comparison focuses on episodes where their durations overlapped.</p>
 
+      <h3>Outcome estimates</h3>
       <!-- Figure 03 · owner: Yiding · script: src/figures/program_outcome_differences.py -->
       <figure class="figure figure--interactive" id="figure-03">
         <div class="figure-frame">
           <iframe src="figures/program_outcome_differences.html" title="Dot-and-interval chart of GDP minus GS differences in three outcomes for three regression models and the 30-minute matched estimate." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 3.</span>
-          <!-- OWNER TEXT: How the matched estimate compares with the regression estimates. -->
+          Estimated differences in arrival delays and cancellations, calculated as GDP minus GS. Dots show the estimates, horizontal bars show 95% confidence intervals, and the vertical line marks zero. The three Project 3 regressions use 1,252 episodes across 24 airports. The Project 4 estimate uses 128 pairs across 21 airports, matched within a 30-minute duration limit. Data come from FAA traffic management advisories and BTS flight records.
         </figcaption>
       </figure>
-      <!-- OWNER TEXT: Results narrative: what the figure(s) show, with key numbers taken from the result tables. -->
+      <p>In the matched sample, GDP episodes had an estimated 5.56 minutes less average arrival delay than GS episodes (95% CI, −14.59 to 3.46 minutes). The share of flights arriving at least 15 minutes late was 3.95 percentage points higher (95% CI, −0.95 to 8.84), and the cancellation rate was 0.33 percentage points lower (95% CI, −2.36 to 1.69). All three intervals included zero, so the matched data leave the direction of each difference uncertain. The average delay estimate pointed in the same direction as the Project 3 regression that accounted for duration, with a smaller difference. The 60-minute limit produced more pairs, but the duration imbalance rose to 0.207 and exceeded our balance threshold.</p>
     </section>
 
     <section id="page-limitations">
       <h2>Limitations of this analysis</h2>
-      <!-- OWNER TEXT: Limitations specific to this page (data coverage, noise, missing values, observational design). -->
+      <p>The matched results apply most directly to the roughly one in five eligible episodes for which we found a comparable episode of the other type. The analysis also pools episodes across 21 airports, so individual airports may show different patterns. Even at the same airport and within the same trigger category, the severity of a storm or other disruption can influence which program the FAA uses, how long it lasts, and what happens to flights. These estimates describe differences observed during comparable episodes.</p>
     </section>
 
     <section id="page-ethics">
       <h2>Ethical considerations</h2>
-      <!-- OWNER TEXT: Ethical considerations specific to this page (who is affected, reporting incentives, fair use of results). -->
+      <p>Passengers and airlines care about delays and cancellations, while air traffic managers also have to consider safety and how many aircraft an airport can accept. Readers should interpret the estimates alongside their confidence intervals and the conditions under which the programs were used. Flight outcomes alone provide only a partial picture of how a traffic management decision served passengers, airlines, and airport operations.</p>
     </section>
 
     <nav class="chapter-pager" aria-label="Previous and next chapter">
