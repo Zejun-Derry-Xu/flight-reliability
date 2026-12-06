@@ -32,43 +32,46 @@
     <!-- Page owner: Xiangyao (follows figure ownership, execution plan section 3.6). -->
     <header class="page-header">
       <p class="eyebrow">Fares</p>
-      <h1>Fares</h1>
-      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
-      <!-- OWNER TEXT: One-sentence lead that tells the reader what this chapter is about. -->
+      <h1>When cancellations rise on the same route, what happens to fares?</h1>
+      <p>In the matched markets, higher cancellation rates were associated with higher average fares. The association was much smaller when the comparison followed the same airport pair from one quarter to the next.</p>
     </header>
 
     <section id="page-question">
       <h2>The question</h2>
-      <!-- OWNER TEXT: Question: do passengers pay more or less on routes that are less reliable? -->
+      <p>An expensive route might have frequent cancellations throughout the year. That alone tells a traveler little about whether fares on that route are higher in its less reliable quarters. How does a comparison across routes differ from a comparison of the same route across quarters? Does the same pattern hold for late arrivals?</p>
     </section>
 
     <section id="page-method">
       <h2>Data and method</h2>
-      <!-- OWNER TEXT: Data and method: market-quarter fare regression from Project 3, pooled versus airport-pair fixed effects, units. -->
+      <p>Project 2 matched quarterly average fares from the Consumer Airfare Report, Table 1a (U.S. Department of Transportation, n.d.), to flight records for the same airport pairs (Bureau of Transportation Statistics, 2025). Project 3 used the matched data to estimate the two models in Figure 6. The sample contained 4,542 observations from 1,237 airport pairs in 2025. Each observation represents one airport pair in a quarter with at least 90 flights on that route. Both models include only airport pairs with at least two qualifying quarters.</p>
+      <p>The pooled model uses variation both across routes and over time. It accounts for distance, passenger volume and quarter. The airport-pair fixed-effects model compares each pair with itself over time, accounting for passenger volume, quarter and stable differences between routes. Both models include arrival delays and cancellations together. A 95% confidence interval gives a range of plausible values for each estimated fare difference. The models account for the fact that observations from the same airport pair can be correlated across quarters when calculating these intervals (Cameron &amp; Miller, 2015).</p>
     </section>
 
     <section id="page-results">
-      <h2>What we found</h2>
+      <h2>How large was the fare difference?</h2>
       <!-- Figure 06 · owner: Xiangyao · script: src/figures/fare_reliability_association.py -->
       <figure class="figure figure--interactive" id="figure-06">
         <div class="figure-frame">
           <iframe src="figures/fare_reliability_association.html" title="Two-panel coefficient chart of fare change per percentage point of arrival delay rate and cancellation rate, pooled and airport-pair fixed effects." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 6.</span>
-          <!-- OWNER TEXT: Interpretation of pooled versus fixed-effects estimates for both reliability measures. -->
+          The left panel shows arrival delay rates and the right panel shows cancellation rates. Each point gives the estimated percentage difference in average fare for a one-percentage-point higher rate. The bars show 95% confidence intervals. Only the hollow point’s interval crosses zero. The horizontal scales differ, so use the labeled values to compare the two panels.
         </figcaption>
       </figure>
-      <!-- OWNER TEXT: Results narrative: what the figure(s) show, with key numbers taken from the result tables. -->
+      <p>A rise in cancellations from 1% to 2% is a one-percentage-point increase. A difference of that size was associated with a 2.79% higher average fare in the pooled model (95% confidence interval, 2.14% to 3.45%). Within the same airport pair, the estimate was 0.57% (0.29% to 0.85%).</p>
+      <p>For arrival delays, a one-point higher rate was associated with a 0.21% lower fare in the pooled model (−0.39% to −0.02%). Within an airport pair, the estimate was +0.03% (−0.03% to +0.10%). In this sample, a quarter with more late arrivals gave little indication of whether fares on that route would be higher or lower.</p>
     </section>
 
     <section id="page-limitations">
       <h2>Limitations of this analysis</h2>
-      <!-- OWNER TEXT: Limitations specific to this page (data coverage, noise, missing values, observational design). -->
+      <p>Table 1a covers airport pairs where at least one endpoint is in a city with multiple commercial airports (U.S. Department of Transportation, n.d.). Its fares are itinerary averages, while the reliability measures come from nonstop flights. Project 2 matched 5,088 of 8,146 fare market-quarters (62.5%) to flight records before applying the regression sample filters.</p>
+      <p>Among the 5,088 matched fare market-quarters, the median daily passenger count was 370, compared with 27 among the 3,058 unmatched fare market-quarters. Median nonstop distance was 895 miles in the matched group and 1,371 miles in the unmatched group. The regressions used 4,542 of the matched observations after restricting the sample to quarters with at least 90 flights and airport pairs with at least two qualifying quarters.</p>
+      <p>The study covers only four quarters. Demand, available seats and the airlines serving a route can all change within a year. These data cannot isolate how a cancellation itself affects the price of a ticket.</p>
     </section>
 
     <section id="page-ethics">
       <h2>Ethical considerations</h2>
-      <!-- OWNER TEXT: Ethical considerations specific to this page (who is affected, reporting incentives, fair use of results). -->
+      <p>Travelers on a route with few alternatives may face both high fares and unreliable service. A market average does not tell us how much choice those travelers had, what any one person paid or whether anyone was willing to pay more. Understanding that burden would require information about the alternatives travelers could actually book.</p>
     </section>
 
     <nav class="chapter-pager" aria-label="Previous and next chapter">

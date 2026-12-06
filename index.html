@@ -33,13 +33,14 @@
     <header class="page-header">
       <p class="eyebrow">Home</p>
       <h1>U.S. Flight Reliability and the Price&ndash;Reliability Trade-off</h1>
-      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
-      <!-- OWNER TEXT: Hero lead: the one-sentence storyline of the whole project. -->
+      <p>A late flight can ruin a trip, and a cheap ticket is hard to say no to. We used 2025 U.S. flight data to find out what delays are related to, and whether a cheaper ticket means a higher chance of delay.</p>
     </header>
 
     <section id="hook">
-      <h2>Why flight reliability matters</h2>
-      <!-- OWNER TEXT: Hook: what we are trying to do, why, who gains or is affected, and the background a general reader needs. -->
+      <h2>Why we care about flight reliability</h2>
+      <p>We fly a lot when we travel. As graduate students at Georgetown University, our time is not very flexible, so a delayed flight can break our plans. We also care about price and always want a cheaper ticket. We believe many students face the same problem.</p>
+      <p>So in this project we study which factors are related to flight delays, and whether cheap tickets come with more delays. We focus on 25 major U.S. airports. Most discussions stop at national averages or airport rankings, which hide the differences between airports, carriers, routes and seasons, so we look at these factors together.</p>
+      <p class="takeaway"><span class="takeaway-label">Research question</span>How are flight characteristics, schedules, carriers, routes, airport weather, and FAA traffic-management restrictions associated with the frequency and severity of delays in U.S. domestic air travel, and how does aggregated reliability relate to average airfare within comparable quarterly airport-pair markets?</p>
 
       <!-- Figure 01 · owner: Zejun · script: src/figures/airport_month_delay_heatmap.py -->
       <figure class="figure figure--interactive" id="figure-01">
@@ -47,46 +48,51 @@
           <iframe src="figures/airport_month_delay_heatmap.html" title="Interactive heatmap of 25 study airports by 12 months of 2025, switchable between departure delay rate, cancellation rate and 90th-percentile departure delay." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 1.</span>
-          <!-- OWNER TEXT: What the reader should notice in the airport-by-month heatmap. -->
+          Each cell is one airport in one month of 2025, and airports are ranked by their full-year delay rate. Use the menu to switch between departure delay rate, cancellation rate and 90th-percentile departure delay, and hover over a cell to see its numbers.
         </figcaption>
       </figure>
-      <!-- OWNER TEXT: Transition from the heatmap to the questions the rest of the story answers. -->
+      <p class="takeaway"><span class="takeaway-label">Wrap-up</span>Darker cells mean more delays. Delays peak in June, July and December, when about 3 in 10 departures left late. Dallas/Fort Worth had the highest full-year delay rate (28.6%) and Salt Lake City the lowest (15.4%).</p>
+      <p>Reliability changes from airport to airport and from month to month. The rest of the story asks what is behind these changes.</p>
     </section>
 
     <section id="storyline">
       <h2>How the story unfolds</h2>
-      <!-- OWNER TEXT: Short introduction to the six analysis chapters. -->
+      <p>We combine five kinds of data: BTS on-time records for 2025 U.S. domestic flights, METAR weather at the departure airport, FAA traffic-management advisories, NASA ASRS safety reports, and DOT quarterly average fares.</p>
+      <p>A Ground Stop (GS) holds flights to an affected airport on the ground. A Ground Delay Program (GDP) gives these flights departure times, so they arrive in batches that the airport can handle. Before the analysis, we made two hypotheses.</p>
+      <p class="takeaway"><span class="takeaway-label">Hypothesis 1</span>Bad weather raises the risk of a departure delay, and how much it raises it differs from airport to airport.<span class="takeaway-detail">Among the 25 selected airports, the association between comparable adverse-weather conditions and flight reliability varies across airports after accounting for carrier, route, season, and scheduled departure period.</span></p>
+      <p class="takeaway"><span class="takeaway-label">Hypothesis 2</span>Under similar conditions, flights arrive later on average during a Ground Delay Program, and are cancelled more often during a Ground Stop.<span class="takeaway-detail">Among airports with sufficient program coverage, active Ground Stops and Ground Delay Programs are associated with different combinations of delay severity and cancellation rates after accounting for airport, weather conditions, time period, and program duration.</span></p>
+      <p>Each chapter below answers one question.</p>
       <div class="chapter-grid">
         <a class="chapter-card" href="weather.html">
           <span class="chapter-card__label">Weather</span>
-          <!-- OWNER TEXT: One-line teaser for the Weather chapter. -->
+          <span class="chapter-card__teaser">Is bad weather linked to more departure delays, and is the link the same at every airport?</span>
         </a>
         <a class="chapter-card" href="propagation.html">
           <span class="chapter-card__label">Propagation</span>
-          <!-- OWNER TEXT: One-line teaser for the Propagation chapter. -->
+          <span class="chapter-card__teaser">When a plane arrives late, is its next flight late too, and does a longer turnaround help?</span>
         </a>
         <a class="chapter-card" href="faa-programs.html">
           <span class="chapter-card__label">FAA Programs</span>
-          <!-- OWNER TEXT: One-line teaser for the FAA Programs chapter. -->
+          <span class="chapter-card__teaser">How do arrival delays and cancellations differ between Ground Stops and Ground Delay Programs?</span>
         </a>
         <a class="chapter-card" href="safety-reports.html">
           <span class="chapter-card__label">Safety Reports</span>
-          <!-- OWNER TEXT: One-line teaser for the Safety Reports chapter. -->
+          <span class="chapter-card__teaser">What do pilots write about when a flight is delayed or cancelled?</span>
         </a>
         <a class="chapter-card" href="prediction.html">
           <span class="chapter-card__label">Prediction</span>
-          <!-- OWNER TEXT: One-line teaser for the Prediction chapter. -->
+          <span class="chapter-card__teaser">Can a model flag delayed flights equally well for mainline and regional carriers?</span>
         </a>
         <a class="chapter-card" href="fares.html">
           <span class="chapter-card__label">Fares</span>
-          <!-- OWNER TEXT: One-line teaser for the Fares chapter. -->
+          <span class="chapter-card__teaser">Does a more expensive ticket mean a more reliable flight?</span>
         </a>
       </div>
     </section>
 
     <section id="reading-guide">
       <h2>How to read this site</h2>
-      <!-- OWNER TEXT: Reading guide: interactive figures, hovering, menus, and where findings and limitations live. -->
+      <p>Most figures are interactive. Hover over a point or bar to see its numbers, use the menu or buttons above a figure to switch what it shows, and click a legend entry to hide a group. Each chapter ends with its own limitations. The <a href="findings.html">Findings</a> page puts the chapters together, and <a href="limitations-ethics.html">Limitations &amp; Ethics</a> covers the whole project.</p>
     </section>
 
     <nav class="chapter-pager" aria-label="Previous and next chapter">

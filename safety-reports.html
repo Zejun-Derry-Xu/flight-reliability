@@ -33,42 +33,90 @@
     <header class="page-header">
       <p class="eyebrow">Safety Reports</p>
       <h1>Safety Reports</h1>
-      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
-      <!-- OWNER TEXT: One-sentence lead that tells the reader what this chapter is about. -->
+      <p>When a flight is delayed or cancelled, pilots rarely write about the weather. Most of what they write is about problems with the aircraft.</p>
     </header>
 
     <section id="page-question">
       <h2>The question</h2>
-      <!-- OWNER TEXT: Question: what do voluntary ASRS safety reports that mention delay or cancellation talk about, compared with other reports? -->
+      <p>When a flight is delayed or cancelled, what do pilots write about it in their voluntary safety reports? Which themes appear more often in delay-related reports than in other reports? Furthermore, can we use machine learning and LLM methods to identify delay-related reports from their text?</p>
     </section>
 
     <section id="page-method">
-      <h2>Data and method</h2>
-      <!-- OWNER TEXT: Data and method: ASRS narratives, LDA topic model from Project 3, delay or cancellation flag, sample sizes. -->
+      <h2>Data and methods</h2>
+      <ul>
+        <li><strong>Source.</strong> NASA ASRS (Aviation Safety Reporting System), a dataset of voluntary safety reports written by pilots and other aviation staff. The reports are de-identified.</li>
+        <li><strong>Sample.</strong> We collected 6,124 ASRS reports from 2025. We kept only reports whose aircraft operator is an Air Carrier, which left 3,498 reports.</li>
+        <li><strong>Labels.</strong> If a report's result field says the flight was cancelled or delayed, we treat it as delay-related. Of the 3,498 reports, 518 are delay-related and 2,980 are other reports. The 2,980 other reports include 173 reports whose result field is empty.</li>
+      </ul>
+
+      <h3>Method</h3>
+      <p>We use LDA (Latent Dirichlet Allocation) to find topics in the report narratives. LDA treats each report as a mixture of topics, so every report gets a weight for each topic. Before fitting, we remove the placeholders left by de-identification, filter out general stop words and aviation-specific stop words, and count single words and two-word phrases (bigrams).</p>
+      <p><strong>Choosing K.</strong> To find the best number of topics, we try K from 4 to 15 and evaluate each model with UMass coherence and held-out perplexity.</p>
+      <ul>
+        <li><strong>UMass coherence:</strong> whether the top words of a topic tend to appear together in the same reports. Higher (closer to zero) is better.</li>
+        <li><strong>Held-out perplexity:</strong> the model is trained on 80% of the reports and then tested on how well it predicts the words in the other 20%. Lower is better.</li>
+      </ul>
+
+      <!-- Figure 09 · owner: Zejun · script: src/figures/topic_count_selection.py -->
+      <figure class="figure figure--interactive" id="figure-09">
+        <div class="figure-frame">
+          <iframe src="figures/topic_count_selection.html" title="Two stacked line charts of UMass coherence and held-out perplexity for LDA models with 4 to 15 topics; K = 4 scores best on both and K = 7 is the selected model." loading="lazy"></iframe>
+        </div>
+        <figcaption><span class="figure-label">Figure 9.</span>
+          Coherence (top) and held-out perplexity (bottom) for K = 4 to 15. Hover over a K to see both scores and their ranks.
+        </figcaption>
+      </figure>
+      <p class="takeaway"><span class="takeaway-label">Wrap-up</span>K = 7 is a trade-off: it gives up some perplexity (2,413 vs 2,170 at K = 4), but keeps almost the same coherence and gives topics that people can clearly tell apart, so it is the sweet spot between the scores and human judgement.</p>
+
+      <p><strong>Why K = 7.</strong> According to the graph, K = 4 has the best UMass coherence (&minus;1.214) and the lowest held-out perplexity, but its topics are too broad. At K = 7, the coherence is almost the same (&minus;1.220), and the model separates &ldquo;maintenance work&rdquo; from &ldquo;handling of in-flight system faults&rdquo;, and &ldquo;taxiing conflicts&rdquo; from &ldquo;gate and pushback operations&rdquo;. These topics are more specific.</p>
+      <p><strong>Why we removed one topic manually.</strong> The 7th topic mixed several different issues (GPS interference, handovers between air traffic control sectors, and traffic conflicts) and had no clear meaning, so we removed it. It accounted for 11.4% of the total topic weight. We re-normalized the weights of the remaining 6 topics so that they sum to 1.</p>
     </section>
 
     <section id="page-results">
       <h2>What we found</h2>
+      <h3>Topics in delay-related reports</h3>
       <!-- Figure 05 · owner: Zejun · script: src/figures/safety_report_topics.py -->
-      <figure class="figure figure--static" id="figure-05">
-        <div class="figure-frame figure-frame--static">
-          <img src="figures/safety_report_topics.png" alt="Grouped horizontal bar chart of mean topic weight for six ASRS topics, comparing 518 delay- or cancellation-flagged reports with 2,980 other reports." loading="lazy">
+      <figure class="figure figure--interactive" id="figure-05">
+        <div class="figure-frame">
+          <iframe src="figures/safety_report_topics.html" title="Grouped horizontal bar chart of mean topic weight for six ASRS topics, comparing 518 delay- or cancellation-flagged reports with 2,980 other reports." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 5.</span>
-          <!-- OWNER TEXT: Interpretation of the topic weight differences, especially in-flight system faults. -->
+          Mean topic weight of the six topics in delay-related reports (518) and other reports (2,980). Hover over a bar to see the topic's top words.
         </figcaption>
       </figure>
-      <!-- OWNER TEXT: Results narrative: what the figure(s) show, with key numbers taken from the result tables. -->
+      <p class="takeaway"><span class="takeaway-label">Wrap-up</span>In delay-related reports, the &ldquo;in-flight system faults and response&rdquo; topic takes up nearly 60% of the topic weight (59.7%), compared with 21.6% in other reports. It is the most prominent theme in what pilots write about delays.</p>
+
+      <h3>About LLM vs classic ML</h3>
+      <p>Our baseline is TF-IDF features with a logistic regression classifier. We use Qwen2.5-1.5B-Instruct as the base LLM and compare zero-shot, 4-shot and 8-shot prompting and LoRA fine-tuning with the TF-IDF baseline. All methods are tested on the same 700 held-out reports.</p>
+
+      <!-- Figure 10 · owner: Zejun · script: src/figures/report_classifier_comparison.py -->
+      <figure class="figure figure--interactive" id="figure-10">
+        <div class="figure-frame">
+          <iframe src="figures/report_classifier_comparison.html" title="Horizontal bar chart of ROC-AUC on 700 held-out ASRS reports: zero-shot 0.59, 4-shot 0.63, 8-shot 0.65, LoRA fine-tuned Qwen2.5-1.5B 0.84 and TF-IDF baseline 0.83, with a dashed line at 0.5 for random guessing." loading="lazy"></iframe>
+        </div>
+        <figcaption><span class="figure-label">Figure 10.</span>
+          Each bar is one method's ROC-AUC score on the 700 test reports. A longer bar is better: 0.5 (the dashed line) means random guessing, and 1.0 means perfect. Hover over a bar to see its score.
+        </figcaption>
+      </figure>
+      <p class="takeaway"><span class="takeaway-label">Wrap-up</span>LoRA reaches an ROC-AUC of 0.84, which is similar to TF-IDF (0.83), while zero-shot (0.59), 4-shot (0.63) and 8-shot (0.65) prompting are much lower. TF-IDF is much cheaper than an LLM, so we think TF-IDF is enough for this task.</p>
+
+      <h3>Conclusion</h3>
+      <p>In pilots' reports, delays are strongly associated with aircraft system faults. Weather is not the main theme: the &ldquo;turbulence and flight control&rdquo; topic takes up only 7.4% in delay-related reports, even lower than the 12.9% in other reports. This is different from the common idea that delays are mostly about weather.</p>
+      <p>To identify delay-related reports, TF-IDF is enough; an LLM is not necessary. LoRA's ROC-AUC is only 0.01 higher than TF-IDF, but at the chosen thresholds TF-IDF finds more delay-related reports (recall 0.79 vs 0.48) and has a higher F1 score (0.50 vs 0.45).</p>
+      <p>Without training, the small LLM does not understand this task well. Zero-shot reaches only 0.59, close to random guessing (0.50). Adding 4 or 8 examples only raises it to 0.63 and 0.65. For a small model like Qwen2.5-1.5B, prompts are not enough; it needs labeled data and fine-tuning.</p>
     </section>
 
     <section id="page-limitations">
       <h2>Limitations of this analysis</h2>
-      <!-- OWNER TEXT: Limitations specific to this page (data coverage, noise, missing values, observational design). -->
+      <p>All the reports are voluntary, so they show what pilots chose to write about. They cannot show the actual frequency with which different causes occur, and they cannot prove what caused a delay.</p>
+      <p>ASRS only collects safety-related events. Many normal delays, such as waiting for air traffic control, waiting for better weather, or a late incoming aircraft, are not safety events, so pilots usually do not report them. This means the 60% may partly come from the fact that only delays with a safety problem become reports.</p>
+      <p>The label is rough. The result field has only one category, &ldquo;Flight Cancelled / Delayed&rdquo;, so we cannot separate cancellations from delays, and we do not know how long the delay was.</p>
+      <p>The 173 reports with an empty result field are counted as other reports. Some of them may be delay-related, so the comparison group is not completely clean. When we remove them, the system-fault weight in the other reports only changes from 21.6% to 22.6%, so the effect is small.</p>
     </section>
 
     <section id="page-ethics">
       <h2>Ethical considerations</h2>
-      <!-- OWNER TEXT: Ethical considerations specific to this page (who is affected, reporting incentives, fair use of results). -->
+      <p>The value of ASRS lies in the fact that reporters are protected from reprisal, so they are willing to tell the truth. Therefore, the findings must not be used to penalize people who submit reports, because doing so would discourage future reporting.</p>
     </section>
 
     <nav class="chapter-pager" aria-label="Previous and next chapter">

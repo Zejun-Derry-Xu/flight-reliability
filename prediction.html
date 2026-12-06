@@ -32,43 +32,46 @@
     <!-- Page owner: Xiangyao (follows figure ownership, execution plan section 3.6). -->
     <header class="page-header">
       <p class="eyebrow">Prediction</p>
-      <h1>Prediction</h1>
-      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
-      <!-- OWNER TEXT: One-sentence lead that tells the reader what this chapter is about. -->
+      <h1>Which delayed flights does the alert miss?</h1>
+      <p>At a threshold of 0.5, the model flagged about 63% of delayed mainline flights and about half of delayed regional flights, and removing the carrier field narrowed that gap from 12.9 to 2.3 percentage points.</p>
     </header>
 
     <section id="page-question">
       <h2>The question</h2>
-      <!-- OWNER TEXT: Question: does a delay alert model serve mainline and regional carriers equally well, and what happens without the carrier field? -->
+      <p>Imagine a traveler waiting for a flight that will leave late. How often would the model warn them? Does the answer depend on which airline operates the flight? The study groups flights by reporting airline. Airlines on its regional carrier list form the regional group, and the remaining airlines form the mainline group.</p>
     </section>
 
     <section id="page-method">
       <h2>Data and method</h2>
-      <!-- OWNER TEXT: Data and method: Project 3 classifier, alert thresholds, true positive rate definition, fairness comparison. -->
+      <p>Project 3 trained a random forest, a model that combines predictions from many decision trees. The team trained it on flights from one set of dates and tested it on flights from 72 other dates. The test set contained 30,540 mainline flights and 8,807 regional flights from the 2025 on-time records (Bureau of Transportation Statistics, 2025).</p>
+      <p>A departure counted as delayed if it left at least 15 minutes late. Recall is the share of those delayed departures that triggered an alert. Equal opportunity asks whether a delayed flight has the same chance of triggering an alert in either group (Hardt et al., 2016).</p>
+      <p>The model issued an alert when its score reached the chosen threshold. The team tested thresholds of 0.3, 0.5 and 0.7, then retrained the model without the carrier field, which identifies the reporting airline, and evaluated it on the same flights.</p>
     </section>
 
     <section id="page-results">
-      <h2>What we found</h2>
+      <h2>What the alert caught</h2>
       <!-- Figure 04 · owner: Xiangyao · script: src/figures/delay_alert_recall_by_carrier_group.py -->
-      <figure class="figure figure--interactive" id="figure-04">
+      <figure class="figure figure--interactive figure--tall" id="figure-04">
         <div class="figure-frame">
           <iframe src="figures/delay_alert_recall_by_carrier_group.html" title="Dumbbell chart of true positive rate for mainline and regional carriers, with and without the carrier field, at three alert thresholds." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 4.</span>
-          <!-- OWNER TEXT: Interpretation of the recall gap between carrier groups across thresholds. -->
+          The top row shows recall with the carrier field and the bottom row shows recall without it. In each row, the circle marks mainline recall and the diamond marks regional recall. The length of the line between them shows the size of the gap. Select a threshold to see how both groups’ recall changes.
         </figcaption>
       </figure>
-      <!-- OWNER TEXT: Results narrative: what the figure(s) show, with key numbers taken from the result tables. -->
+      <p>At 0.5, the model flagged 63.1% of delayed mainline flights and 50.3% of delayed regional flights. Subtracting mainline recall from regional recall gives a gap of −12.9 percentage points. The 95% confidence interval, a range of plausible values for that gap, ran from −16.2 to −9.6 points. Without the carrier field, regional recall rose to 58.2% and mainline recall fell to 60.5%. The estimated gap narrowed to −2.3 points, with an interval from −5.3 to +0.7 points.</p>
+      <p>At 0.3, the model with the carrier field caught about 94% of delays in each group, but it also flagged about four in five departures that left less than 15 minutes late. Regional recall was 0.04 percentage points below mainline recall with the field. Without the carrier field, regional recall was 1.2 percentage points higher than mainline recall (95% confidence interval, +0.2 to +2.4 points).</p>
+      <p>At 0.7, the model with the carrier field caught just 17.2% of delayed mainline flights and 10.5% of delayed regional flights. Removing the field narrowed the regional-minus-mainline gap from −6.7 to −1.4 percentage points.</p>
     </section>
 
     <section id="page-limitations">
       <h2>Limitations of this analysis</h2>
-      <!-- OWNER TEXT: Limitations specific to this page (data coverage, noise, missing values, observational design). -->
+      <p>The test covered operated flights during one year and included four regional carriers. A canceled flight has no departure time and falls outside this measure, even though a cancellation can disrupt a traveler’s plans more than a delay. At 0.5 without the carrier field, the estimated regional-minus-mainline gap was −2.3 percentage points. Its 95% confidence interval ranged from −5.3 to +0.7 points.</p>
     </section>
 
     <section id="page-ethics">
       <h2>Ethical considerations</h2>
-      <!-- OWNER TEXT: Ethical considerations specific to this page (who is affected, reporting incentives, fair use of results). -->
+      <p>A missed warning can leave a traveler with a tight connection less time to find another flight. Repeated false alarms can make the next warning easier to ignore. Both costs matter when choosing a threshold. The records identify the airline operating a flight. They contain too little information to say which passenger groups bore either cost.</p>
     </section>
 
     <nav class="chapter-pager" aria-label="Previous and next chapter">

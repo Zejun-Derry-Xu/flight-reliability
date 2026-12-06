@@ -11,7 +11,7 @@
   --accent-soft: #e9e6f6;
   --accent-2: #117733;
   --highlight: #882255;
-  --text-width: 760px;
+  --text-width: 1100px;
   --figure-width: 1100px;
   --header-height: 56px;
   --radius: 10px;
@@ -151,9 +151,9 @@ code { font-size: 0.9em; background: var(--paper-alt); padding: 0.1em 0.35em; bo
 /* ---------- Figures ---------- */
 
 figure.figure {
-  /* Figures break out of the 760px text column up to 1100px, centred with margins
-     (not transforms, which the scroll-reveal animation uses). */
-  --figure-actual: min(var(--figure-width), calc(100vw - 48px));
+  /* Figures match the text column so they line up with the paragraphs; they are
+     centred with margins (not transforms, which the scroll-reveal animation uses). */
+  --figure-actual: min(var(--text-width), calc(100vw - 48px));
   width: var(--figure-actual);
   margin: 2em 0 2.4em calc((100% - var(--figure-actual)) / 2);
 }
@@ -172,9 +172,12 @@ figure.figure {
 figure iframe {
   display: block;
   width: 100%;
-  height: 620px;
+  height: 560px;
   border: 0;
 }
+
+/* Figures whose panel labels are placed relative to plot height need the taller frame. */
+figure.figure--tall iframe { height: 620px; }
 
 figure img {
   display: block;
@@ -191,6 +194,28 @@ figcaption {
   color: var(--ink-muted);
 }
 .figure-label { font-weight: 700; color: var(--ink); }
+
+/* One-sentence takeaway placed right after a figure. */
+.takeaway {
+  margin: -0.6em 0 2em;
+  padding: 0.9em 1.1em;
+  border-left: 4px solid var(--highlight);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--paper-alt);
+  font-weight: 500;
+}
+.takeaway-label {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--highlight);
+}
+/* Formal wording under a plain-language summary inside a highlighted box. */
+.takeaway-detail { display: block; margin-top: 0.5em; font-size: 0.9rem; color: var(--ink-muted); }
+
 
 /* Figure tool buttons injected by site.js. */
 .figure-tools {
@@ -286,6 +311,8 @@ body.is-home .page-header h1 {
   color: var(--ink-muted);
 }
 .chapter-card__label { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+/* One-line chapter question under the card title. */
+.chapter-card__teaser { display: block; margin-top: 6px; font-size: 0.92rem; line-height: 1.45; color: var(--ink-muted); }
 .chapter-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-lift);
@@ -297,8 +324,9 @@ body.is-home .page-header h1 {
 
 .page-toc {
   position: fixed;
-  top: calc(var(--header-height) + 32px);
-  left: max(16px, calc((100vw - var(--text-width)) / 2 - 240px));
+  top: calc(var(--header-height) + 24px);
+  /* Pinned to the top-left corner; the text column keeps a gutter wide enough for it. */
+  left: 24px;
   width: 200px;
   font-size: 0.8rem;
   line-height: 1.4;
@@ -316,6 +344,8 @@ body.is-home .page-header h1 {
 .page-toc a:hover { color: var(--ink); }
 .page-toc a.is-active { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
 @media (max-width: 1260px) { .page-toc { display: none; } }
+/* While the outline is shown, leave 248px on each side of the text column so they never overlap. */
+@media (min-width: 1261px) { body:not(.is-home) { --text-width: min(1100px, calc(100vw - 496px)); } }
 /* The splash page uses a wide hero, so it has no side table of contents. */
 body.is-home .page-toc { display: none; }
 

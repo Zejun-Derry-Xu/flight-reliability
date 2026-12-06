@@ -29,22 +29,42 @@
   </header>
 
   <main id="main" class="page">
-    <!-- Page owner: see brief section 5.2. -->
+    <!-- Page owner: Yiding Zhu (brief section 5.2). -->
     <header class="page-header">
       <p class="eyebrow">Findings</p>
       <h1>Findings and Discussion</h1>
-      <!-- OWNER TEXT: Headings on this page (h1, h2) are placeholders from the skeleton; replace or confirm them, then delete this marker. -->
-      <!-- OWNER TEXT: Lead for the findings page. -->
+      <p>We studied what conditions are linked to flight delays and whether flights are more reliable in markets with higher average fares. Departure delays were more common in adverse weather, and delays were more likely to carry over to the same aircraft’s next flight when the scheduled turnaround was short. Differences between comparable FAA programs remained uncertain, and higher average fares showed no consistent link to better reliability.</p>
     </header>
 
     <section id="findings-discussion">
       <h2>Findings and discussion</h2>
-      <!-- OWNER TEXT: Findings and discussion that connect the six chapters into one story. -->
+      <h3>Weather and delays across consecutive flights</h3>
+      <p>Monthly weather exposure had a weak relationship with monthly delay rates. At the flight level, the adjusted odds of departing at least 15 minutes late were 1.71 times as high in adverse weather as in normal weather. The estimated association also varied across airports, from an odds ratio of 1.28 at Los Angeles to 2.39 at Denver, supporting H1.</p>
+      <p>The same aircraft’s previous flight added context. When it arrived 30 minutes late, the estimated probability that its next departure would be at least 15 minutes late was about 50% with a scheduled turnaround of 60–90 minutes and 20% with a turnaround of 90–360 minutes. The pattern suggests that shorter turnarounds leave less room to absorb an incoming delay.</p>
+
+      <h3>Comparable FAA programs</h3>
+      <p>We matched Ground Stops and Ground Delay Programs at the same airport with the same type of trigger and similar durations, yielding 128 pairs across 21 airports. Under Ground Delay Programs, the estimated mean arrival delay was 5.56 minutes shorter, the share of arrivals at least 15 minutes late was 3.95 percentage points higher, and the cancellation rate was 0.33 percentage points lower. All three 95% confidence intervals included zero, so the matched results offer limited support for H2. The comparison covers about one fifth of eligible episodes, and disruption severity may still differ within pairs.</p>
+
+      <h3>Fares within airport-pair markets</h3>
+      <p>Within the same airport pair, a quarter with a cancellation rate one percentage point higher was associated with an estimated 0.57% higher average fare. The estimate for the same change in arrival delay rate was only 0.03%, with a confidence interval that included zero. Both results describe quarterly market averages, which offer limited guidance about the reliability of a flight a traveler is considering.</p>
+
+      <h3>Delay alerts and safety reports</h3>
+      <p>At the 0.5 threshold, the prediction model flagged 63.1% of actual delays for mainline carriers and 50.3% for regional carriers. Removing carrier identity narrowed the gap at that threshold, showing how model inputs can change which delays are flagged. In the voluntary safety reports, the topic about aircraft system faults and responses had a higher average weight in reports involving delays or cancellations, reflecting the concerns crews chose to document.</p>
+      <h3>Results by chapter</h3>
+      <ul>
+        <li><a href="weather.html#figure-02">Weather and departure delays (Figure 2)</a></li>
+        <li><a href="propagation.html#figure-07">Delay propagation and scheduled turnaround (Figure 7)</a></li>
+        <li><a href="faa-programs.html#figure-08">FAA program matching (Figure 8)</a> and <a href="faa-programs.html#figure-03">outcome estimates (Figure 3)</a></li>
+        <li><a href="safety-reports.html#figure-05">Safety-report topics (Figure 5)</a></li>
+        <li><a href="prediction.html#figure-04">Delay prediction by carrier group (Figure 4)</a></li>
+        <li><a href="fares.html#figure-06">Fares and reliability (Figure 6)</a></li>
+      </ul>
     </section>
 
     <section id="conclusions-future">
       <h2>Conclusions and future directions</h2>
-      <!-- OWNER TEXT: Conclusions and future directions. -->
+      <p>Understanding flight reliability requires looking at the conditions around each flight, including weather at departure and whether the aircraft is already running late. Our results support an airport-specific weather association and show how scheduled turnaround is linked to delay propagation. The FAA comparison remains uncertain, and quarterly average fare provides little guidance about which markets offer more reliable service.</p>
+      <p>Future work could add measures of storm intensity and airport arrival capacity to make FAA episodes more comparable, then repeat the analysis in other years. Linking ticket prices to individual flights, with information on booking date and fare class, would let us test whether more expensive tickets on the same route are associated with more reliable flights.</p>
     </section>
 
     <nav class="chapter-pager" aria-label="Previous and next chapter">
