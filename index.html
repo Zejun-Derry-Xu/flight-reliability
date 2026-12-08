@@ -38,7 +38,7 @@
     <section id="hook">
       <h2>Why we care about flight reliability</h2>
       <p>We fly a lot when we travel. As graduate students at Georgetown University, our time is not very flexible, so a delayed flight can break our plans. We also care about price and always want a cheaper ticket. We believe many students face the same problem.</p>
-      <p>So in this project we study which factors are related to flight delays, and whether cheap tickets come with more delays. We focus on 25 major U.S. airports. Most discussions stop at national averages or airport rankings, which hide the differences between airports, carriers, routes and seasons, so we look at these factors together.</p>
+      <p>So in this project we study which factors are related to flight delays, and whether cheap tickets come with more delays. We focus on the 25 busiest U.S. airports, ranked by 2025 departures, which together handle more than half of all domestic flights. Most discussions stop at national averages or airport rankings, which hide the differences between airports, carriers, routes and seasons, so we look at these factors together.</p>
       <p class="takeaway"><span class="takeaway-label">Research question</span>How are flight characteristics, schedules, carriers, routes, airport weather, and FAA traffic-management restrictions associated with the frequency and severity of delays in U.S. domestic air travel, and how does aggregated reliability relate to average airfare within comparable quarterly airport-pair markets?</p>
 
       <!-- Figure 01 · owner: Zejun · script: src/figures/airport_month_delay_heatmap.py -->
@@ -58,17 +58,17 @@
       <h2>How the story unfolds</h2>
       <p>We combine five kinds of data: BTS on-time records for 2025 U.S. domestic flights, METAR weather at the departure airport, FAA traffic-management advisories, NASA ASRS safety reports, and DOT quarterly average fares.</p>
       <p>A Ground Stop (GS) holds flights to an affected airport on the ground. A Ground Delay Program (GDP) gives these flights departure times, so they arrive in batches that the airport can handle. Before the analysis, we made two hypotheses.</p>
-      <p class="takeaway"><span class="takeaway-label">Hypothesis 1</span>Bad weather raises the risk of a departure delay, and how much it raises it differs from airport to airport.<span class="takeaway-detail">Among the 25 selected airports, the association between comparable adverse-weather conditions and flight reliability varies across airports after accounting for carrier, route, season, and scheduled departure period.</span></p>
+      <p class="takeaway"><span class="takeaway-label">Hypothesis 1</span>Bad weather raises the risk of a departure delay, and how much it raises it differs from airport to airport.<span class="takeaway-detail">Among the 25 busiest airports, the association between comparable adverse-weather conditions and flight reliability varies across airports after accounting for carrier, route, season, and scheduled departure period.</span></p>
       <p class="takeaway"><span class="takeaway-label">Hypothesis 2</span>Under similar conditions, flights arrive later on average during a Ground Delay Program, and are cancelled more often during a Ground Stop.<span class="takeaway-detail">Among airports with sufficient program coverage, active Ground Stops and Ground Delay Programs are associated with different combinations of delay severity and cancellation rates after accounting for airport, weather conditions, time period, and program duration.</span></p>
       <p>Each chapter below answers one question.</p>
       <div class="chapter-grid">
         <a class="chapter-card" href="weather.html">
           <span class="chapter-card__label">Weather</span>
-          <span class="chapter-card__teaser">Is bad weather linked to more departure delays, and is the link the same at every airport?</span>
+          <span class="chapter-card__teaser">How much does bad weather add to delays, one flight at a time and across the whole year, and which airports does it hit hardest?</span>
         </a>
         <a class="chapter-card" href="propagation.html">
           <span class="chapter-card__label">Propagation</span>
-          <span class="chapter-card__teaser">When a plane arrives late, is its next flight late too, and does a longer turnaround help?</span>
+          <span class="chapter-card__teaser">Is a late-arriving plane really the biggest cause of delay, and how much ground time does it take to stop a delay from spreading?</span>
         </a>
         <a class="chapter-card" href="faa-programs.html">
           <span class="chapter-card__label">FAA Programs</span>

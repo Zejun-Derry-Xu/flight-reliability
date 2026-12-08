@@ -42,7 +42,7 @@
 
     <section id="page-method">
       <h2>Data and method</h2>
-      <p>Project 3 trained a random forest, a model that combines predictions from many decision trees. The team trained it on flights from one set of dates and tested it on flights from 72 other dates. The test set contained 30,540 mainline flights and 8,807 regional flights from the 2025 on-time records (Bureau of Transportation Statistics, 2025).</p>
+      <p>We used a random forest, a model that combines predictions from many decision trees. It was trained on flights from one set of dates and tested on flights from 72 other dates. The test set contained 30,540 mainline flights and 8,807 regional flights from the 2025 on-time records (Bureau of Transportation Statistics, 2025).</p>
       <p>A departure counted as delayed if it left at least 15 minutes late. Recall is the share of those delayed departures that triggered an alert. Equal opportunity asks whether a delayed flight has the same chance of triggering an alert in either group (Hardt et al., 2016).</p>
       <p>The model issued an alert when its score reached the chosen threshold. The team tested thresholds of 0.3, 0.5 and 0.7, then retrained the model without the carrier field, which identifies the reporting airline, and evaluated it on the same flights.</p>
     </section>
@@ -58,14 +58,14 @@
           The top row shows recall with the carrier field and the bottom row shows recall without it. In each row, the circle marks mainline recall and the diamond marks regional recall. The length of the line between them shows the size of the gap. Select a threshold to see how both groups’ recall changes.
         </figcaption>
       </figure>
-      <p>At 0.5, the model flagged 63.1% of delayed mainline flights and 50.3% of delayed regional flights. Subtracting mainline recall from regional recall gives a gap of −12.9 percentage points. The 95% confidence interval, a range of plausible values for that gap, ran from −16.2 to −9.6 points. Without the carrier field, regional recall rose to 58.2% and mainline recall fell to 60.5%. The estimated gap narrowed to −2.3 points, with an interval from −5.3 to +0.7 points.</p>
-      <p>At 0.3, the model with the carrier field caught about 94% of delays in each group, but it also flagged about four in five departures that left less than 15 minutes late. Regional recall was 0.04 percentage points below mainline recall with the field. Without the carrier field, regional recall was 1.2 percentage points higher than mainline recall (95% confidence interval, +0.2 to +2.4 points).</p>
+      <p>At 0.5, the model flagged 63.1% of delayed mainline flights and 50.3% of delayed regional flights. Subtracting mainline recall from regional recall gives a gap of −12.9 percentage points. The 95% confidence interval (CI), a range of plausible values for that gap, ran from −16.2 to −9.6 percentage points. Without the carrier field, regional recall rose to 58.2% and mainline recall fell to 60.5%. The estimated gap narrowed to −2.3 percentage points (95% CI, −5.3 to +0.7).</p>
+      <p>At 0.3, the model with the carrier field caught about 94% of delays in each group, but it also flagged about four in five departures that left less than 15 minutes late. Regional recall was 0.04 percentage points below mainline recall with the field. Without the carrier field, regional recall was 1.2 percentage points higher than mainline recall (95% CI, +0.2 to +2.4).</p>
       <p>At 0.7, the model with the carrier field caught just 17.2% of delayed mainline flights and 10.5% of delayed regional flights. Removing the field narrowed the regional-minus-mainline gap from −6.7 to −1.4 percentage points.</p>
     </section>
 
     <section id="page-limitations">
       <h2>Limitations of this analysis</h2>
-      <p>The test covered operated flights during one year and included four regional carriers. A canceled flight has no departure time and falls outside this measure, even though a cancellation can disrupt a traveler’s plans more than a delay. At 0.5 without the carrier field, the estimated regional-minus-mainline gap was −2.3 percentage points. Its 95% confidence interval ranged from −5.3 to +0.7 points.</p>
+      <p>The test covered operated flights during one year and included four regional carriers. A cancelled flight has no departure time and falls outside this measure, even though a cancellation can disrupt a traveler’s plans more than a delay. At 0.5 without the carrier field, the estimated regional-minus-mainline gap was −2.3 percentage points. Its 95% confidence interval ranged from −5.3 to +0.7 points.</p>
     </section>
 
     <section id="page-ethics">

@@ -31,26 +31,47 @@
     <!-- Page owner: Yifan (follows figure ownership, execution plan section 3.6). -->
     <header class="page-header">
       <p class="eyebrow">Weather</p>
-      <h1>Weather matters for each flight, even when monthly averages hide it</h1>
-      <p>Airports with stormier months are not clearly the airports with more delays, yet a flight that leaves in bad weather is much more likely to leave late. This chapter shows why both statements are true.</p>
+      <h1>Bad weather hurts the flights it hits, but it explains few of all delays</h1>
+      <p>Weather is the first thing most people blame for a late flight. Airlines, though, put only about 6% of their delay minutes down to weather. We found that both sides have a point. A flight that leaves in bad weather is much more likely to be late, but bad weather is rare, so it adds up to a small part of all delays. It also hits some airports much harder than others.</p>
     </header>
 
     <section id="page-question">
       <h2>The question</h2>
-      <p>Weather is the delay cause most travellers think of first. When we compared the 25 study airports month by month, however, the months with more bad weather did not stand out as the months with more delays. That leaves two possibilities: weather really matters less than people assume, or monthly averages are the wrong scale to see it.</p>
-      <p>We therefore ask: <strong>after accounting for the airport, airline, season and time of day, does adverse weather in the hour before departure raise the chance that a flight departs at least 15 minutes late? And is that effect the same at every airport?</strong></p>
+      <p>The Bureau of Transportation Statistics (BTS) counts a flight as late when it leaves the gate or arrives at least 15 minutes after its scheduled time, and for every late flight the airline has to report a cause. At our 25 study airports in 2025, airlines blamed weather for only 5.9% of delay minutes. By comparison, 39.6% went to a late-arriving aircraft and 32.5% to the airline's own operations.</p>
+      <p>We can't take that 5.9% at face value. Airlines fill in these codes themselves, and the "weather" code only covers severe weather; milder weather is filed under other causes. So instead of relying on reported causes, we matched each flight to the actual weather at its airport and asked two questions:</p>
+      <ol>
+        <li><strong>How much does bad weather matter?</strong> How much does it raise the chance that a flight leaves late, and how many of all delays does that add up to?</li>
+        <li><strong>Does it matter equally everywhere?</strong> Do some airports suffer more than others, and are they the ones that rarely see bad weather?</li>
+      </ol>
     </section>
 
     <section id="page-method">
       <h2>Data and method</h2>
-      <p>Both scales use the 2025 Bureau of Transportation Statistics (BTS) on-time records for departures from the 25 study airports, matched to the airports' own hourly weather reports (ASOS/METAR, collected from the Iowa Environmental Mesonet at Iowa State University).</p>
-      <ul>
-        <li><strong>Airport-month scale (left panel).</strong> For each of the 300 airport-months we take the share of departures that left 15 or more minutes late, and the share of departures whose latest weather report showed precipitation, sustained wind of at least 20 knots, or visibility under 3 miles. We then measure how closely the two move together with the Pearson correlation.</li>
-        <li><strong>Flight scale (right panel).</strong> We use a sample of 600,000 departures, drawn in proportion within each airport and month; 590,317 operated flights have a weather report in the 60 minutes before scheduled departure. A flight counts as departing in adverse weather if that report shows any of: precipitation, thunderstorms, visibility under 3 miles, a cloud ceiling under 1,000 feet, sustained wind of at least 20 knots, or gusts of at least 25 knots. This was true for 15.6% of the flights.</li>
-        <li><strong>Model.</strong> A logistic regression (Hosmer et al., 2013) predicts whether the flight departed 15 or more minutes late from the adverse-weather indicator, controlling for departure airport, airline, month, day of week and departure-hour block. Flights at the same airport on the same day share conditions, so standard errors are clustered by airport and date (9,124 clusters; Cameron &amp; Miller, 2015). A second model lets the weather effect differ by airport, and a likelihood-ratio test and a cluster-robust Wald test check whether the 25 effects are equal.</li>
-        <li><strong>Checks.</strong> We repeated the main model with 30- and 120-minute weather windows, with standard errors clustered by date only, with each weather type entered separately, with arrival delay as the outcome, and with cancellations counted as disruptions.</li>
-      </ul>
-      <p>An odds ratio (OR) above 1 means adverse weather raises the odds of a delayed departure; an OR of 1.5 means the odds are 50% higher.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Data used on this page</caption>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">What one row is</th><th scope="col">Size</th><th scope="col">What we use it for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BTS On-Time Performance, 2025</td><td>One domestic flight</td><td>About 4 million departures from the 25 airports</td><td>Delays, airline, scheduled time, reported delay causes</td></tr>
+            <tr><td>Airport weather reports (METAR), via the Iowa Environmental Mesonet</td><td>One weather report at one airport, usually hourly</td><td>25 airports, all of 2025</td><td>The weather just before each departure</td></tr>
+            <tr><td>Airport-month summary (built from the two sources above)</td><td>One airport in one month</td><td>300 rows</td><td>Monthly delay rates and monthly weather</td></tr>
+            <tr><td>Flight sample (drawn from the BTS data in proportion within each airport and month)</td><td>One departure</td><td>600,000 flights; 590,317 used in the model</td><td>Flight-level models</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 25 study airports are the 25 busiest U.S. airports by number of departures in 2025: ATL, BNA, BOS, BWI, CLT, DCA, DEN, DFW, DTW, EWR, IAH, JFK, LAS, LAX, LGA, MCO, MIA, MSP, ORD, PHL, PHX, SAN, SEA, SFO and SLC.</p>
+
+      <h3>Measuring the weather</h3>
+      <p>Every airport has an automatic weather station that sends out a short coded report, called a METAR, usually once an hour. It records wind, visibility, cloud height, rain or snow, and thunderstorms. We matched each departure to the latest METAR from its own airport within the 60 minutes before scheduled departure. Cancelled flights and flights with no report in that window are left out of the flight-level models, which drops about 1.6% of the sample.</p>
+      <p>We call a departure's weather "bad" if its report shows at least one of six conditions: rain, snow or other precipitation; a thunderstorm; visibility under 3 miles; clouds covering most of the sky below 1,000 feet; steady wind of 20 knots (about 23 mph) or more; or gusts of 25 knots or more. These are roughly the conditions in which airports have to slow down takeoffs and landings. About one departure in six (15.6%) met this definition.</p>
+
+      <h3>Three ways of looking at it</h3>
+      <p>We first look at the data the way most published statistics do, one airport-month at a time (for example, Atlanta in July 2025). For each of the 300 airport-months we compare the share of late departures with the share of departures in bad weather, using Pearson's correlation r, which runs from −1 to 1 and is close to 0 when the two don't move together.</p>
+      <p>Next we look at single flights. A logistic regression (Hosmer et al., 2013) predicts whether each flight left late from whether it left in bad weather, while also taking into account its airport, airline, month, day of the week and time of day. In plain terms, it compares flights that are alike in all of these ways and differ only in the weather. The result is an odds ratio (OR): how much bad weather multiplies the odds of a late departure. An OR of 1 means no effect, and an OR of 1.7 means the odds are 70% higher. Flights from the same airport on the same day share the same conditions, so we cluster the standard errors by airport and date (9,124 airport-days; Cameron &amp; Miller, 2015). This widens each 95% confidence interval (CI), the range the true value most likely falls in, to reflect how much independent information the data really hold.</p>
+      <p>Finally, we turn the per-flight effect into a total. We call this the excess-delay share: the share of all late departures that would not have happened if flights in bad weather had been late only as often as flights in normal weather.</p>
+      <p>To compare airports, a second version of the model gives each airport its own weather effect, and a likelihood-ratio test and a Wald test check whether all 25 could be the same. We then ask whether airports that see bad weather more often have smaller effects, using a rank correlation (Spearman's r), which only looks at the order of the airports and is not thrown off by one extreme value. As checks, we re-ran the main model with a 30- or 120-minute weather window, with errors clustered by date only, with each weather type entered on its own, with arrival delay as the outcome, and with cancellations counted as disruptions.</p>
     </section>
 
     <section id="page-results">
@@ -58,41 +79,47 @@
       <!-- Figure 02 · owner: Yifan · script: src/figures/weather_delay_two_scales.py -->
       <figure class="figure figure--interactive" id="figure-02">
         <div class="figure-frame">
-          <iframe src="figures/weather_delay_two_scales.html" title="Two-panel chart: airport-month delay rate against adverse-weather exposure (300 points), and flight-level adverse-weather odds ratios for 25 airports." loading="lazy"></iframe>
+          <iframe src="figures/weather_delay_two_scales.html" title="Two-panel chart: airport-month delay rate against the share of departures in adverse weather or one weather condition (300 points), and flight-level odds ratios of any adverse weather for 25 airports." loading="lazy"></iframe>
         </div>
         <figcaption><span class="figure-label">Figure 2.</span>
-          The same data at two scales. Left: each dot is one airport-month; use the menu to switch the weather measure. Monthly weather exposure barely tracks the monthly delay rate. Right: the flight-level odds ratio of adverse weather at each airport, with 95% confidence intervals. Every interval lies to the right of the no-effect line (OR = 1).
+          The same data at two scales. Left: each dot is one airport-month; use the menu to pick a weather type. Right: how much bad weather (any of the six conditions) raises the odds of a late departure at each airport, with 95% confidence intervals. The right panel stays the same whatever you pick in the menu.
         </figcaption>
       </figure>
-      <h3>Monthly averages show almost nothing</h3>
-      <p>Across the 300 airport-months, the departure delay rate ranges from 11% to 38%, but it hardly moves with weather exposure. The Pearson correlation with the delay rate is 0.09 for precipitation, −0.18 for high wind and 0.02 for low visibility. Windy months are, if anything, slightly <em>less</em> delayed. Taken at face value, the left panel would suggest that weather is a minor factor.</p>
-      <h3>Individual flights tell a different story</h3>
-      <p>At the flight level the picture reverses. Flights that left in adverse weather were delayed 31.0% of the time, against 21.6% in normal conditions, and their average departure delay was 11.2 minutes longer (23.8 versus 12.7 minutes). After the controls, adverse weather raises the odds of a 15-minute delay by about 70% (adjusted OR 1.71, 95% CI 1.65–1.77). Among weather types, thunderstorms (OR 1.90) and precipitation (OR 1.82) matter most when entered together; wind, low visibility and low ceilings each add a smaller effect (OR 1.22–1.35).</p>
-      <p>The result holds under every check: OR 1.79 with a 30-minute window and 1.71 with a 120-minute window, the same 1.71 with standard errors clustered by date, 2.03 for arrival delay, and 1.81 when cancellations count as disruptions.</p>
-      <h3>The effect differs by airport</h3>
-      <p>The right panel shows that weather matters at every airport, but not equally. The odds ratio ranges from 1.28 at Los Angeles (LAX) and 1.30 at San Francisco (SFO) to 2.28 at Houston (IAH) and 2.39 at Denver (DEN), and both tests reject equal effects (likelihood-ratio χ² = 367 and cluster-robust Wald χ² = 106, each with 24 degrees of freedom, p &lt; 0.001). The size of an airport's weather effect is not explained by how often it had high-disruption months in our Project 2 clustering (Spearman ρ = 0.18, p = 0.40).</p>
-      <h3>Why the two scales disagree</h3>
-      <p>Adverse weather affects about one departure in six, and only for a few hours at a time. A monthly average mixes those hours with many calm ones, and monthly delay rates also follow traffic volume, holidays and airline schedules, which do not move with the weather. When we compare whole months, those other factors drown out the weather signal. Comparing flights in the same airport and month, the effect is clear. Conclusions drawn from averages over groups do not always hold for the individual cases inside them (Robinson, 1950).</p>
+
+      <h3>Monthly numbers hide it</h3>
+      <p>Monthly late rates range from 11% to 38%, but they hardly move with the weather. The correlation between the late rate and the share of departures in bad weather is only 0.09. Taken one at a time, rain and snow, wind and low visibility give 0.09, −0.18 and 0.02. Thunderstorms are the one exception, with r = 0.48. Most thunderstorms happen in June and July, though, which are also the busiest and most delayed months of the year, so from monthly data alone we can't tell the storms apart from the summer rush.</p>
+
+      <h3>For a single flight, it matters a lot</h3>
+      <p>Looking at flights instead of months, the picture changes. In bad weather, 31.0% of departures left late, against 21.6% in normal weather, and the average delay was 11 minutes longer. Once airport, airline, season and time of day are held constant, bad weather raises the odds of a late departure by about 70% (OR 1.71, 95% CI, 1.65 to 1.77). Thunderstorms (OR 1.90) and precipitation (OR 1.82) do the most damage, while wind, low visibility and low clouds each add less (OR 1.22–1.35). The result barely moves in any of the five checks, where the OR stays between 1.71 and 2.03.</p>
+
+      <h3>Across the whole system, it adds up to little</h3>
+      <p>Bad weather touched only about one departure in six, usually for a few hours at a time. If those flights had been late only as often as flights in normal weather, there would have been about 6% fewer late departures. That is almost exactly the 5.9% that airlines report themselves. The two numbers come from completely different sources, one from weather stations and one from airline cause codes, so the match is reassuring.</p>
+      <p>Weather at the departure airport behaves like a strong but occasional shock, not the main driver of delays. That also explains why the monthly view misses it: a few stormy hours get averaged in with weeks of calm weather, and patterns in group averages do not always hold for the individual cases inside them (Robinson, 1950).</p>
+
+      <h3>Some airports suffer much more, often where bad weather is rare</h3>
+      <p>The weather effect ranges from an OR of 1.28 at Los Angeles to 2.39 at Denver, and both tests reject the idea that all 25 airports react the same way (p &lt; 0.001). Airports that rarely see bad weather tend to be hit harder by it. Phoenix had bad weather before only 3% of its departures, yet its OR is 2.05, while JFK, Newark and Boston had bad weather about a quarter of the time and their ORs are only 1.5–1.6.</p>
+      <p>Across all 25 airports the rank correlation is negative (Spearman's r = −0.33), but it is not statistically significant (p = 0.11), and Denver doesn't fit the pattern. We see this as an idea worth testing rather than a firm finding. One possible reason is that airports that deal with bad weather all the time are better prepared for it.</p>
     </section>
 
     <section id="page-limitations">
       <h2>Limitations of this analysis</h2>
       <ul>
-        <li><strong>Observational design.</strong> The model controls for airport, airline, season, weekday and time of day, but it cannot rule out other factors that coincide with bad weather, such as traffic-management programs issued because of it. The odds ratio measures the total association, not a pure physical effect.</li>
-        <li><strong>One report per flight.</strong> Each flight is matched to the airport's latest report before departure. Weather at the destination, en route, or at the hub where the aircraft came from is not included, so the true weather effect on the network is probably larger.</li>
-        <li><strong>Simple thresholds.</strong> Adverse weather is a yes/no indicator built from fixed thresholds. Light rain and a severe thunderstorm count the same in the main model; the weather-type check only partly addresses this.</li>
-        <li><strong>Sample and coverage.</strong> The flight scale uses a 600,000-flight sample rather than all departures, and about 9,700 sampled flights (1.6%) drop out because they were cancelled or have no weather report within 60 minutes. Only the 25 study airports are covered, so smaller airports may behave differently.</li>
-        <li><strong>Airport rankings are uncertain.</strong> Neighbouring airports in the right panel have overlapping confidence intervals, so their exact order should not be read as a ranking.</li>
+        <li><strong>Association, not pure cause.</strong> We hold the main factors constant, but other things can come along with bad weather, such as the FAA traffic programs that bad weather triggers. The OR includes those knock-on effects.</li>
+        <li><strong>Only the departure airport.</strong> We don't include weather at the destination or along the route, so both the per-flight effect and the 6% total are probably on the low side.</li>
+        <li><strong>Yes/no labels.</strong> Light rain and a severe storm both count as "bad weather" in the main model.</li>
+        <li><strong>A rough total.</strong> The excess-delay share uses raw late rates, not the model's adjusted estimate, so treat it as a ballpark figure.</li>
+        <li><strong>Coverage.</strong> The results cover only the 25 study airports, and they use a sample of flights rather than every flight.</li>
+        <li><strong>Close rankings.</strong> Many airports in the right panel have overlapping intervals, so their exact order means little.</li>
       </ul>
     </section>
 
     <section id="page-ethics">
       <h2>Ethical considerations</h2>
       <ul>
-        <li><strong>Choosing the scale.</strong> The left panel alone could be used to argue that weather is not to blame for delays, and the right panel alone could be used to blame weather for everything. We show both scales together so that readers do not draw a conclusion about individual flights from monthly averages, or the reverse.</li>
-        <li><strong>Fair comparison of airports.</strong> A high odds ratio at Denver or Houston reflects how strongly local weather disrupts operations there, not poor management. Using these numbers to rank or penalise airports would be unfair, because the weather itself is outside their control.</li>
-        <li><strong>Who carries the cost.</strong> Weather delays are often treated as nobody's fault, and in that case airlines usually owe passengers less. Evidence that the effect is predictable and differs by airport is relevant to how airlines and airports plan buffers, and to whether passengers should bear the full cost.</li>
-        <li><strong>Data use.</strong> All data are public, aggregate operational records and public weather reports; no individual passenger or crew member can be identified.</li>
+        <li><strong>Picking the scale.</strong> The monthly view alone could be used to claim weather doesn't matter, and the flight view alone could be used to blame weather for everything. We show both, plus the total, so readers can judge at the scale they care about.</li>
+        <li><strong>Judging airports fairly.</strong> A large effect at Denver or Phoenix comes from local weather, not bad management, so these numbers shouldn't be used to rank or penalize airports.</li>
+        <li><strong>Who pays.</strong> When a delay is coded as weather, airlines usually owe passengers less. Our results suggest weather accounts for only a small share of delays, which matters for how delays are coded and who carries the cost.</li>
+        <li><strong>Privacy.</strong> All the data are public, and no passenger or crew member can be identified.</li>
       </ul>
     </section>
 

@@ -41,16 +41,16 @@
     </section>
 
     <section id="page-method">
-      <h2>Data and methods</h2>
+      <h2>Data and method</h2>
       <ul>
-        <li><strong>Source.</strong> NASA ASRS (Aviation Safety Reporting System), a dataset of voluntary safety reports written by pilots and other aviation staff. The reports are de-identified.</li>
+        <li><strong>Source.</strong> NASA ASRS (Aviation Safety Reporting System), a dataset of voluntary safety reports written by pilots and other aviation staff. The reports are de-identified (National Aeronautics and Space Administration, n.d.).</li>
         <li><strong>Sample.</strong> We collected 6,124 ASRS reports from 2025. We kept only reports whose aircraft operator is an Air Carrier, which left 3,498 reports.</li>
         <li><strong>Labels.</strong> If a report's result field says the flight was cancelled or delayed, we treat it as delay-related. Of the 3,498 reports, 518 are delay-related and 2,980 are other reports. The 2,980 other reports include 173 reports whose result field is empty.</li>
       </ul>
 
       <h3>Method</h3>
-      <p>We use LDA (Latent Dirichlet Allocation) to find topics in the report narratives. LDA treats each report as a mixture of topics, so every report gets a weight for each topic. Before fitting, we remove the placeholders left by de-identification, filter out general stop words and aviation-specific stop words, and count single words and two-word phrases (bigrams).</p>
-      <p><strong>Choosing K.</strong> To find the best number of topics, we try K from 4 to 15 and evaluate each model with UMass coherence and held-out perplexity.</p>
+      <p>We use LDA (Latent Dirichlet Allocation; Blei et al., 2003) to find topics in the report narratives. LDA treats each report as a mixture of topics, so every report gets a weight for each topic. Before fitting, we remove the placeholders left by de-identification, filter out general stop words and aviation-specific stop words, and count single words and two-word phrases (bigrams).</p>
+      <p><strong>Choosing K.</strong> To find the best number of topics, we try K from 4 to 15 and evaluate each model with UMass coherence (Mimno et al., 2011) and held-out perplexity.</p>
       <ul>
         <li><strong>UMass coherence:</strong> whether the top words of a topic tend to appear together in the same reports. Higher (closer to zero) is better.</li>
         <li><strong>Held-out perplexity:</strong> the model is trained on 80% of the reports and then tested on how well it predicts the words in the other 20%. Lower is better.</li>
@@ -86,7 +86,7 @@
       <p class="takeaway"><span class="takeaway-label">Wrap-up</span>In delay-related reports, the &ldquo;in-flight system faults and response&rdquo; topic takes up nearly 60% of the topic weight (59.7%), compared with 21.6% in other reports. It is the most prominent theme in what pilots write about delays.</p>
 
       <h3>About LLM vs classic ML</h3>
-      <p>Our baseline is TF-IDF features with a logistic regression classifier. We use Qwen2.5-1.5B-Instruct as the base LLM and compare zero-shot, 4-shot and 8-shot prompting and LoRA fine-tuning with the TF-IDF baseline. All methods are tested on the same 700 held-out reports.</p>
+      <p>Our baseline is TF-IDF features with a logistic regression classifier. We use Qwen2.5-1.5B-Instruct (Qwen Team, 2024) as the base LLM and compare zero-shot, 4-shot and 8-shot prompting and LoRA fine-tuning (Hu et al., 2022) with the TF-IDF baseline. All methods are tested on the same 700 held-out reports.</p>
 
       <!-- Figure 10 · owner: Zejun · script: src/figures/report_classifier_comparison.py -->
       <figure class="figure figure--interactive" id="figure-10">
